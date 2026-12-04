@@ -3,243 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="DigiTrade — Premium marketplace to buy and sell websites, apps, SaaS and source code." />
   <title>DigiTrade — Buy & Sell Websites, Apps & SaaS</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* CSS STYLES */
+    :root {
+      --navy-950: #05070f;
+      --navy-900: #0a0e1a;
+      --navy-800: #0f1526;
+      --purple-500: #7c3aed;
+      --blue-500: #3b82f6;
+      --white: #ffffff;
+      --gray-300: #9aa3bd;
+      --gray-400: #6b7490;
+      --grad-primary: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--navy-950); color: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    
+    /* NAVBAR */
+    .navbar { background: rgba(5, 7, 15, 0.95); padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { background: var(--grad-primary); padding: 5px 12px; border-radius: 8px; }
+    .accent { color: var(--purple-500); }
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; transition: 0.3s; }
+    .btn-primary { background: var(--grad-primary); color: white; }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-ghost { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* HERO */
+    .hero { text-align: center; padding: 80px 20px; background: radial-gradient(circle at 50% -20%, rgba(124, 58, 237, 0.3), transparent 60%); }
+    .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+    .gradient-text { background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--gray-300); max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem; }
+    .hero-search { display: flex; max-width: 700px; margin: 0 auto; gap: 10px; background: var(--navy-800); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+    .hero-search input { flex: 1; min-width: 200px; background: transparent; border: none; color: white; padding: 10px; outline: none; }
+    .hero-search select { background: var(--navy-950); color: white; border: none; padding: 10px; border-radius: 8px; outline: none; }
+
+    /* PRODUCTS */
+    .section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+    .section h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+    .product-card { background: var(--navy-800); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: 0.3s; }
+    .product-card:hover { transform: translateY(-5px); border-color: var(--purple-500); }
+    .product-img { height: 180px; background: var(--navy-900); display: grid; place-items: center; color: var(--gray-400); }
+    .product-body { padding: 20px; }
+    .product-cat { font-size: 0.8rem; color: var(--purple-500); margin-bottom: 5px; }
+    .product-title { font-size: 1.2rem; margin-bottom: 10px; }
+    .product-desc { color: var(--gray-400); font-size: 0.9rem; margin-bottom: 15px; }
+    .product-price { font-size: 1.3rem; font-weight: bold; color: var(--white); margin-bottom: 15px; }
+    .product-actions { display: flex; gap: 10px; }
+    .product-actions .btn { flex: 1; text-align: center; }
+  </style>
 </head>
 <body>
 
-  <!-- ============ NAVBAR ============ -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
         <span class="logo-mark">D</span>
-        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+        <span>Digi<span class="accent">Trade</span></span>
       </a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Marketplace</a>
-        <a href="#categories">Categories</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="help.html">Help</a>
-      </nav>
-
-      <div class="nav-actions">
+      <div style="display:flex; gap:10px;">
         <a href="login.html" class="btn btn-ghost">Login</a>
         <a href="register.html" class="btn btn-primary">Get Started</a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
       </div>
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="container hero-content">
-      <span class="badge">🚀 Over 12,000+ digital assets</span>
-      <h1>
-        The Premium Marketplace for
-        <span class="gradient-text">Websites, Apps & SaaS</span>
-      </h1>
-      <p>
-        Discover, buy and sell ready-made websites, mobile apps, SaaS products
-        and source code — verified sellers, secure payments.
-      </p>
+    <h1>The Premium Marketplace for <br><span class="gradient-text">Websites, Apps & SaaS</span></h1>
+    <p>Discover, buy and sell ready-made websites, mobile apps, SaaS products and source code — verified sellers, secure payments.</p>
+    
+    <form class="hero-search" onsubmit="event.preventDefault(); alert('Search working! Backend will connect later.');">
+      <input type="text" placeholder="Search websites, apps, SaaS...">
+      <select>
+        <option>All Categories</option>
+        <option>Business Websites</option>
+        <option>E-commerce</option>
+        <option>Android Apps</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+  </section>
 
-      <!-- Search bar -->
-      <form class="hero-search" id="heroSearch" action="#" onsubmit="return false;">
-        <input type="text" id="searchInput" placeholder="Search websites, apps, SaaS..." />
-        <select id="categoryFilter">
-          <option value="">All Categories</option>
-          <option value="business">Business Websites</option>
-          <option value="ecommerce">E-commerce Websites</option>
-          <option value="portfolio">Portfolio Websites</option>
-          <option value="wordpress">WordPress Websites</option>
-          <option value="android">Android Applications</option>
-          <option value="ios">iOS Applications</option>
-          <option value="webapp">Web Applications</option>
-          <option value="saas">SaaS Products</option>
-          <option value="htmlcss">HTML, CSS & JS Projects</option>
-          <option value="sourcecode">Source Code Projects</option>
-        </select>
-        <button type="submit" class="btn btn-primary">Search</button>
-      </form>
-
-      <div class="hero-stats">
-        <div><strong>12,400+</strong><span>Products</span></div>
-        <div><strong>8,900+</strong><span>Sellers</span></div>
-        <div><strong>34,000+</strong><span>Buyers</span></div>
-      </div>
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <h2>Featured Listings</h2>
+    <div class="product-grid" id="productGrid">
+      <!-- Cards will be injected by JS -->
     </div>
   </section>
 
-  <!-- ============ CATEGORIES ============ -->
-  <section class="section" id="categories">
-    <div class="container">
-      <div class="section-head">
-        <h2>Browse Categories</h2>
-        <p>Find exactly what you need across our curated collections.</p>
-      </div>
+  <!-- JS -->
+  <script>
+    const demoProducts = [
+      { id: 1, title: 'Modern Business Website', cat: 'Business', price: 249, desc: 'Fully responsive corporate site with CMS.' },
+      { id: 2, title: 'E-commerce Starter Kit', cat: 'E-commerce', price: 499, desc: 'Complete online store with Stripe checkout.' },
+      { id: 3, title: 'SaaS Landing Template', cat: 'SaaS', price: 89, desc: 'Beautiful React landing page for SaaS startups.' },
+      { id: 4, title: 'Android Fitness App', cat: 'Android', price: 399, desc: 'Kotlin fitness tracker with Firebase & charts.' }
+    ];
 
-      <div class="category-grid">
-        <a href="#" class="category-card" data-cat="business">
-          <div class="cat-icon">🏢</div>
-          <h3>Business Websites</h3>
-          <p>Corporate & agency sites</p>
-        </a>
-        <a href="#" class="category-card" data-cat="ecommerce">
-          <div class="cat-icon">🛒</div>
-          <h3>E-commerce</h3>
-          <p>Online stores & shops</p>
-        </a>
-        <a href="#" class="category-card" data-cat="portfolio">
-          <div class="cat-icon">🎨</div>
-          <h3>Portfolio</h3>
-          <p>Personal & creative</p>
-        </a>
-        <a href="#" class="category-card" data-cat="wordpress">
-          <div class="cat-icon">📝</div>
-          <h3>WordPress</h3>
-          <p>Themes & plugins</p>
-        </a>
-        <a href="#" class="category-card" data-cat="android">
-          <div class="cat-icon">🤖</div>
-          <h3>Android Apps</h3>
-          <p>Play Store ready</p>
-        </a>
-        <a href="#" class="category-card" data-cat="ios">
-          <div class="cat-icon">🍎</div>
-          <h3>iOS Apps</h3>
-          <p>App Store ready</p>
-        </a>
-        <a href="#" class="category-card" data-cat="webapp">
-          <div class="cat-icon">💻</div>
-          <h3>Web Applications</h3>
-          <p>Full-stack SaaS & tools</p>
-        </a>
-        <a href="#" class="category-card" data-cat="saas">
-          <div class="cat-icon">☁️</div>
-          <h3>SaaS Products</h3>
-          <p>Subscription-ready</p>
-        </a>
-        <a href="#" class="category-card" data-cat="htmlcss">
-          <div class="cat-icon">⚡</div>
-          <h3>HTML/CSS/JS</h3>
-          <p>Templates & snippets</p>
-        </a>
-        <a href="#" class="category-card" data-cat="sourcecode">
-          <div class="cat-icon">📦</div>
-          <h3>Source Code</h3>
-          <p>Full project repos</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURED PRODUCTS ============ -->
-  <section class="section section-alt" id="products">
-    <div class="container">
-      <div class="section-head">
-        <h2>Featured Listings</h2>
-        <p>Hand-picked products from our top sellers.</p>
-      </div>
-
-      <div class="product-grid" id="productGrid">
-        <!-- Product cards injected by JS from API -->
-      </div>
-
-      <div class="center mt-40">
-        <a href="#" class="btn btn-outline" id="viewAllBtn">View All Products</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <h2>How DigiTrade Works</h2>
-        <p>Simple, secure, and fast — for both buyers and sellers.</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Create an Account</h3>
-          <p>Register as a Buyer or Seller in seconds.</p>
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = demoProducts.map(p => `
+      <article class="product-card">
+        <div class="product-img">Image Preview</div>
+        <div class="product-body">
+          <div class="product-cat">${p.cat}</div>
+          <h3 class="product-title">${p.title}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-price">$${p.price} <span style="font-size: 0.8rem; color: gray; font-weight: normal;">/ PKR ${p.price * 278}</span></div>
+          <div class="product-actions">
+            <a href="product-details.html" class="btn btn-ghost">View</a>
+            <button onclick="alert('Please login to buy!')" class="btn btn-primary">Buy Now</button>
+          </div>
         </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Browse or List</h3>
-          <p>Discover products or list your own assets.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Pay Securely</h3>
-          <p>All payments are processed with secure gateways.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>Get Access</h3>
-          <p>Download source code or receive app delivery.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="cta-section">
-    <div class="container cta-box">
-      <h2>Ready to start trading digital assets?</h2>
-      <p>Join thousands of buyers and sellers on DigiTrade today.</p>
-      <div class="cta-actions">
-        <a href="register.html?role=buyer" class="btn btn-primary btn-lg">Join as Buyer</a>
-        <a href="register.html?role=seller" class="btn btn-outline btn-lg">Join as Seller</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="index.html" class="logo">
-          <span class="logo-mark">D</span>
-          <span class="logo-text">Digi<span class="accent">Trade</span></span>
-        </a>
-        <p>The premium marketplace for websites, apps, SaaS and source code.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Marketplace</h4>
-        <a href="#products">Browse</a>
-        <a href="#categories">Categories</a>
-        <a href="register.html?role=seller">Sell</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Company</h4>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-        <a href="help.html">Help & Support</a>
-      </div>
-
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <a href="terms.html">Terms & Conditions</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 DigiTrade. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="js/main.js"></script>
+      </article>
+    `).join('');
+  </script>
 </body>
 </html>
