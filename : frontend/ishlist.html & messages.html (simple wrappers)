@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="container section">
+    <div class="section-head"><h1>My Wishlist</h1></div>
+    <div class="product-grid" id="wishlistGrid"></div>
+  </main>
+  <script src="js/buyer.js"></script>
+</body>
+</html>
