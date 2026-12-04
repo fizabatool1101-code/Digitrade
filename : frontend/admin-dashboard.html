@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-body">
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+
+      <nav class="dash-nav">
+        <a href="#overview" class="dash-link active" data-tab="overview">📊 Statistics</a>
+        <a href="#users" class="dash-link" data-tab="users">👥 Users</a>
+        <a href="#listings" class="dash-link" data-tab="listings">📦 Listings</a>
+        <a href="#categories" class="dash-link" data-tab="categories">🗂 Categories</a>
+        <a href="#orders" class="dash-link" data-tab="orders">🛒 Orders</a>
+        <a href="#transactions" class="dash-link" data-tab="transactions">💳 Transactions</a>
+        <a href="#settings" class="dash-link" data-tab="settings">⚙️ Settings</a>
+      </nav>
+
+      <button class="btn btn-ghost btn-block" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-header">
+        <h1>Admin Dashboard</h1>
+      </header>
+
+      <section class="dash-panel active" id="tab-overview">
+        <div class="stat-grid">
+          <div class="stat-card"><span>Buyers</span><strong id="adStatBuyers">0</strong></div>
+          <div class="stat-card"><span>Sellers</span><strong id="adStatSellers">0</strong></div>
+          <div class="stat-card"><span>Listings</span><strong id="adStatListings">0</strong></div>
+          <div class="stat-card"><span>Orders</span><strong id="adStatOrders">0</strong></div>
+        </div>
+      </section>
+
+      <section class="dash-panel" id="tab-users">
+        <h2>Users</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminUsersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-panel" id="tab-listings">
+        <h2>Listings</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminListingsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-panel" id="tab-categories">
+        <h2>Categories</h2>
+        <form id="addCategoryForm" class="inline-form">
+          <input type="text" id="newCategoryName" placeholder="New category name" required />
+          <button type="submit" class="btn btn-primary">Add Category</button>
+        </form>
+        <ul id="categoryList" class="category-list"></ul>
+      </section>
+
+      <section class="dash-panel" id="tab-orders">
+        <h2>Orders</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Order ID</th><th>Buyer</th><th>Product</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="adminOrdersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-panel" id="tab-transactions">
+        <h2>Transactions</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>TX ID</th><th>Order</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody id="adminTxTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dash-panel" id="tab-settings">
+        <h2>Platform Settings</h2>
+        <form id="settingsForm" class="profile-form">
+          <div class="form-group">
+            <label>Platform Name</label>
+            <input type="text" id="settingName" value="DigiTrade" />
+          </div>
+          <div class="form-group">
+            <label>USD → PKR Rate</label>
+            <input type="number" id="settingRate" value="278" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Commission %</label>
+            <input type="number" id="settingCommission" value="10" />
+          </div>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+          <div class="form-msg" id="settingsMsg"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
