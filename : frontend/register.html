@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-layout">
+    <aside class="auth-aside">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+      <div class="auth-aside-content">
+        <h2>Join DigiTrade.</h2>
+        <p>Create your account to buy or sell digital products securely.</p>
+      </div>
+      <div class="auth-glow"></div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="muted">Choose your account type to get started.</p>
+
+        <!-- Role selector -->
+        <div class="role-switch" id="roleSwitch">
+          <button type="button" class="role-btn active" data-role="buyer">🛍 Buyer</button>
+          <button type="button" class="role-btn" data-role="seller">💼 Seller</button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <input type="hidden" id="roleField" name="role" value="buyer" />
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" name="name" placeholder="John Doe" required />
+            <small class="error" id="regNameErr"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" name="email" placeholder="you@example.com" required />
+            <small class="error" id="regEmailErr"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" name="password" placeholder="Min. 8 characters" required />
+            <small class="error" id="regPasswordErr"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" name="confirm" placeholder="Repeat password" required />
+            <small class="error" id="regConfirmErr"></small>
+          </div>
+
+          <label class="checkbox">
+            <input type="checkbox" id="agreeTerms" required />
+            I agree to the <a href="terms.html" class="link">Terms</a> and
+            <a href="privacy.html" class="link">Privacy Policy</a>.
+          </label>
+          <small class="error" id="agreeErr"></small>
+
+          <button type="submit" class="btn btn-primary btn-block mt-16">Create Account</button>
+          <div class="form-msg" id="registerMsg"></div>
+        </form>
+
+        <p class="auth-foot">
+          Already have an account? <a href="login.html" class="link">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
