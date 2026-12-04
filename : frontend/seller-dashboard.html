@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-body">
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+
+      <nav class="dash-nav">
+        <a href="#overview" class="dash-link active" data-tab="overview">📊 Overview</a>
+        <a href="#listings" class="dash-link" data-tab="listings">📦 My Listings</a>
+        <a href="#add-product" class="dash-link" data-tab="add">➕ Add Product</a>
+        <a href="#orders" class="dash-link" data-tab="orders">🛒 Orders</a>
+        <a href="#buyers" class="dash-link" data-tab="buyers">👥 Interested Buyers</a>
+        <a href="#messages" class="dash-link" data-tab="messages">💬 Messages</a>
+        <a href="#profile" class="dash-link" data-tab="profile">👤 Profile</a>
+      </nav>
+
+      <button class="btn btn-ghost btn-block" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-header">
+        <h1>Seller Dashboard</h1>
+        <div class="dash-user">
+          <span class="avatar" id="sellerAvatar">S</span>
+          <span id="sellerName">Seller</span>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="dash-panel active" id="tab-overview">
+        <div class="stat-grid">
+          <div class="stat-card"><span>Total Listings</span><strong id="statListings">0</strong></div>
+          <div class="stat-card"><span>Total Sales</span><strong id="statSales">0</strong></div>
+          <div class="stat-card"><span>Earnings</span><strong id="statEarnings">$0</strong></div>
+          <div class="stat-card"><span>Pending Orders</span><strong id="statPending">0</strong></div>
+        </div>
+      </section>
+
+      <!-- Listings -->
+      <section class="dash-panel" id="tab-listings">
+        <h2>My Listings</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="listingsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add Product -->
+      <section class="dash-panel" id="tab-add">
+        <h2>Add New Product</h2>
+        <form id="addProductForm" class="profile-form" enctype="multipart/form-data">
+          <div class="form-group">
+            <label>Product Title</label>
+            <input type="text" id="prodTitle" required />
+          </div>
+          <div class="form-group">
+            <label>Short Description</label>
+            <input type="text" id="prodShort" required maxlength="120" />
+          </div>
+          <div class="form-group">
+            <label>Full Description</label>
+            <textarea id="prodDesc" rows="5" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (USD)</label>
+              <input type="number" id="prodPrice" min="1" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="prodCategory" required>
+                <option value="">Select category</option>
+                <option value="business">Business Websites</option>
+                <option value="ecommerce">E-commerce Websites</option>
+                <option value="portfolio">Portfolio Websites</option>
+                <option value="wordpress">WordPress Websites</option>
+                <option value="android">Android Applications</option>
+                <option value="ios">iOS Applications</option>
+                <option value="webapp">Web Applications</option>
+                <option value="saas">SaaS Products</option>
+                <option value="htmlcss">HTML/CSS/JS Projects</option>
+                <option value="sourcecode">Source Code Projects</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Demo URL</label>
+            <input type="url" id="prodDemo" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label>Features (comma separated)</label>
+            <input type="text" id="prodFeatures" placeholder="Responsive, SEO-ready, Admin panel" />
+          </div>
+          <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" id="prodImage" accept="image/*" required />
+          </div>
+          <div class="form-group">
+            <label>Screenshots (multiple)</label>
+            <input type="file" id="prodScreenshots" accept="image/*" multiple />
+          </div>
+          <button type="submit" class="btn btn-primary">Submit for Approval</button>
+          <div class="form-msg" id="addProductMsg"></div>
+        </form>
+      </section>
+
+      <!-- Orders -->
+      <section class="dash-panel" id="tab-orders">
+        <h2>Orders</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order</th><th>Buyer</th><th>Product</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody id="sellerOrdersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Interested Buyers -->
+      <section class="dash-panel" id="tab-buyers">
+        <h2>Interested Buyers</h2>
+        <div id="interestedBuyersList" class="activity-list"></div>
+      </section>
+
+      <!-- Messages -->
+      <section class="dash-panel" id="tab-messages">
+        <h2>Messages</h2>
+        <div id="sellerMessagesList" class="messages-list"></div>
+      </section>
+
+      <!-- Profile -->
+      <section class="dash-panel" id="tab-profile">
+        <h2>My Profile</h2>
+        <form id="sellerProfileForm" class="profile-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="sellerProfileName" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="sellerProfileEmail" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <div class="form-msg" id="sellerProfileMsg"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/seller.js"></script>
+</body>
+</html>
