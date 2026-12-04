@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DigiTrade — Premium marketplace to buy and sell websites, apps, SaaS and source code." />
+  <title>DigiTrade — Buy & Sell Websites, Apps & SaaS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Marketplace</a>
+        <a href="#categories">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html">Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <span class="badge">🚀 Over 12,000+ digital assets</span>
+      <h1>
+        The Premium Marketplace for
+        <span class="gradient-text">Websites, Apps & SaaS</span>
+      </h1>
+      <p>
+        Discover, buy and sell ready-made websites, mobile apps, SaaS products
+        and source code — verified sellers, secure payments.
+      </p>
+
+      <!-- Search bar -->
+      <form class="hero-search" id="heroSearch" action="#" onsubmit="return false;">
+        <input type="text" id="searchInput" placeholder="Search websites, apps, SaaS..." />
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="business">Business Websites</option>
+          <option value="ecommerce">E-commerce Websites</option>
+          <option value="portfolio">Portfolio Websites</option>
+          <option value="wordpress">WordPress Websites</option>
+          <option value="android">Android Applications</option>
+          <option value="ios">iOS Applications</option>
+          <option value="webapp">Web Applications</option>
+          <option value="saas">SaaS Products</option>
+          <option value="htmlcss">HTML, CSS & JS Projects</option>
+          <option value="sourcecode">Source Code Projects</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>12,400+</strong><span>Products</span></div>
+        <div><strong>8,900+</strong><span>Sellers</span></div>
+        <div><strong>34,000+</strong><span>Buyers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORIES ============ -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <h2>Browse Categories</h2>
+        <p>Find exactly what you need across our curated collections.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="#" class="category-card" data-cat="business">
+          <div class="cat-icon">🏢</div>
+          <h3>Business Websites</h3>
+          <p>Corporate & agency sites</p>
+        </a>
+        <a href="#" class="category-card" data-cat="ecommerce">
+          <div class="cat-icon">🛒</div>
+          <h3>E-commerce</h3>
+          <p>Online stores & shops</p>
+        </a>
+        <a href="#" class="category-card" data-cat="portfolio">
+          <div class="cat-icon">🎨</div>
+          <h3>Portfolio</h3>
+          <p>Personal & creative</p>
+        </a>
+        <a href="#" class="category-card" data-cat="wordpress">
+          <div class="cat-icon">📝</div>
+          <h3>WordPress</h3>
+          <p>Themes & plugins</p>
+        </a>
+        <a href="#" class="category-card" data-cat="android">
+          <div class="cat-icon">🤖</div>
+          <h3>Android Apps</h3>
+          <p>Play Store ready</p>
+        </a>
+        <a href="#" class="category-card" data-cat="ios">
+          <div class="cat-icon">🍎</div>
+          <h3>iOS Apps</h3>
+          <p>App Store ready</p>
+        </a>
+        <a href="#" class="category-card" data-cat="webapp">
+          <div class="cat-icon">💻</div>
+          <h3>Web Applications</h3>
+          <p>Full-stack SaaS & tools</p>
+        </a>
+        <a href="#" class="category-card" data-cat="saas">
+          <div class="cat-icon">☁️</div>
+          <h3>SaaS Products</h3>
+          <p>Subscription-ready</p>
+        </a>
+        <a href="#" class="category-card" data-cat="htmlcss">
+          <div class="cat-icon">⚡</div>
+          <h3>HTML/CSS/JS</h3>
+          <p>Templates & snippets</p>
+        </a>
+        <a href="#" class="category-card" data-cat="sourcecode">
+          <div class="cat-icon">📦</div>
+          <h3>Source Code</h3>
+          <p>Full project repos</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PRODUCTS ============ -->
+  <section class="section section-alt" id="products">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Listings</h2>
+        <p>Hand-picked products from our top sellers.</p>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Product cards injected by JS from API -->
+      </div>
+
+      <div class="center mt-40">
+        <a href="#" class="btn btn-outline" id="viewAllBtn">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>How DigiTrade Works</h2>
+        <p>Simple, secure, and fast — for both buyers and sellers.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Create an Account</h3>
+          <p>Register as a Buyer or Seller in seconds.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Browse or List</h3>
+          <p>Discover products or list your own assets.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Pay Securely</h3>
+          <p>All payments are processed with secure gateways.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Get Access</h3>
+          <p>Download source code or receive app delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <div class="container cta-box">
+      <h2>Ready to start trading digital assets?</h2>
+      <p>Join thousands of buyers and sellers on DigiTrade today.</p>
+      <div class="cta-actions">
+        <a href="register.html?role=buyer" class="btn btn-primary btn-lg">Join as Buyer</a>
+        <a href="register.html?role=seller" class="btn btn-outline btn-lg">Join as Seller</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">D</span>
+          <span class="logo-text">Digi<span class="accent">Trade</span></span>
+        </a>
+        <p>The premium marketplace for websites, apps, SaaS and source code.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <a href="#products">Browse</a>
+        <a href="#categories">Categories</a>
+        <a href="register.html?role=seller">Sell</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="help.html">Help & Support</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 DigiTrade. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
