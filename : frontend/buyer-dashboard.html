@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-body">
+
+  <div class="dash-layout">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+
+      <nav class="dash-nav">
+        <a href="#overview" class="dash-link active" data-tab="overview">📊 Overview</a>
+        <a href="#browse" class="dash-link" data-tab="browse">🔍 Browse Products</a>
+        <a href="#wishlist" class="dash-link" data-tab="wishlist">❤️ Wishlist</a>
+        <a href="#orders" class="dash-link" data-tab="orders">📦 Purchase History</a>
+        <a href="#messages" class="dash-link" data-tab="messages">💬 Messages</a>
+        <a href="#profile" class="dash-link" data-tab="profile">👤 Profile</a>
+      </nav>
+
+      <button class="btn btn-ghost btn-block" id="logoutBtn">Logout</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="dash-main">
+      <header class="dash-header">
+        <h1>Buyer Dashboard</h1>
+        <div class="dash-user">
+          <span class="avatar" id="buyerAvatar">B</span>
+          <span id="buyerName">Buyer</span>
+        </div>
+      </header>
+
+      <!-- Overview tab -->
+      <section class="dash-panel active" id="tab-overview">
+        <div class="stat-grid">
+          <div class="stat-card"><span>Total Orders</span><strong id="statOrders">0</strong></div>
+          <div class="stat-card"><span>Wishlist Items</span><strong id="statWishlist">0</strong></div>
+          <div class="stat-card"><span>Messages</span><strong id="statMessages">0</strong></div>
+          <div class="stat-card"><span>Total Spent</span><strong id="statSpent">$0</strong></div>
+        </div>
+        <h2 class="mt-40">Recent Activity</h2>
+        <div id="buyerRecent" class="activity-list"></div>
+      </section>
+
+      <!-- Browse tab -->
+      <section class="dash-panel" id="tab-browse">
+        <h2>Browse Products</h2>
+        <div class="filter-bar">
+          <input type="text" id="buyerSearch" placeholder="Search..." />
+          <select id="buyerCategory">
+            <option value="">All Categories</option>
+            <option value="business">Business Websites</option>
+            <option value="ecommerce">E-commerce</option>
+            <option value="portfolio">Portfolio</option>
+            <option value="wordpress">WordPress</option>
+            <option value="android">Android</option>
+            <option value="ios">iOS</option>
+            <option value="webapp">Web Applications</option>
+            <option value="saas">SaaS Products</option>
+            <option value="htmlcss">HTML/CSS/JS</option>
+            <option value="sourcecode">Source Code</option>
+          </select>
+        </div>
+        <div class="product-grid" id="buyerProductGrid"></div>
+      </section>
+
+      <!-- Wishlist tab -->
+      <section class="dash-panel" id="tab-wishlist">
+        <h2>My Wishlist</h2>
+        <div class="product-grid" id="wishlistGrid"></div>
+      </section>
+
+      <!-- Orders tab -->
+      <section class="dash-panel" id="tab-orders">
+        <h2>Purchase History</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Messages tab -->
+      <section class="dash-panel" id="tab-messages">
+        <h2>Messages</h2>
+        <div id="messagesList" class="messages-list"></div>
+      </section>
+
+      <!-- Profile tab -->
+      <section class="dash-panel" id="tab-profile">
+        <h2>My Profile</h2>
+        <form id="buyerProfileForm" class="profile-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="profileName" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="profileEmail" required />
+          </div>
+          <div class="form-group">
+            <label>New Password (optional)</label>
+            <input type="password" id="profilePassword" placeholder="Leave blank to keep current" />
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <div class="form-msg" id="profileMsg"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/buyer.js"></script>
+</body>
+  </html>
