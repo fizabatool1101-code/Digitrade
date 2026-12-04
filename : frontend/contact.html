@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — DigiTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">D</span>
+        <span class="logo-text">Digi<span class="accent">Trade</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-head">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you. Reach out any time.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="profile-form" novalidate>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="cName" required />
+          <small class="error" id="cNameErr"></small>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="cEmail" required />
+          <small class="error" id="cEmailErr"></small>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="cSubject" required />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cMessage" rows="5" required></textarea>
+          <small class="error" id="cMessageErr"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <div class="form-msg" id="contactMsg"></div>
+      </form>
+
+      <aside class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>📧 support@digitrade.com</p>
+        <p>📞 +92 300 0000000</p>
+        <p>📍 Lahore, Pakistan</p>
+        <p>🕐 Mon–Fri, 9am–6pm PKT</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom"><p>© 2026 DigiTrade. All rights reserved.</p></div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
